@@ -121,6 +121,12 @@
   .specs b { display: block; margin: 0 0 8px; font: 700 40px var(--head); color: var(--cyan); }
   .specs p { margin: 0; color: var(--soft); line-height: 1.55; }
 
+  .founder { margin: 0; flex: 0 1 380px !important; position: relative; }
+  .founder img { width: 100%; height: auto; display: block; border: 1px solid var(--line2); filter: saturate(.85) contrast(1.05);
+                 box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px var(--line), 0 30px 80px rgba(0,0,0,.5); }
+  .founder::after { content: "SERVED · U.S. ARMY"; position: absolute; left: 12px; bottom: 12px; padding: 5px 9px;
+                    background: rgba(6,8,11,.8); border: 1px solid var(--gold); color: var(--gold); font: 700 11px var(--mono); letter-spacing: .1em; }
+
   /* pricing */
   .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
   .plan { background: var(--panel); border: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
@@ -253,6 +259,9 @@
 
   <section>
     <div class="wrap pad split" style="align-items: center;">
+      <figure class="founder">
+        <img src="media/founder.jpg" width="800" height="797" loading="lazy" alt="Brandon Moore in Army combat gear, seated in a helicopter">
+      </figure>
       <div>
         <p class="kicker">// Built by a player</p>
         <h2 style="margin-bottom: 20px;">Built for one channel first. Mine.</h2>
