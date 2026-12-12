@@ -201,6 +201,18 @@
     .post-title { font-size: .9rem; }
     th, td { padding: 12px 10px; }
   }
+  .join { display: flex; gap: 12px; flex-wrap: wrap; max-width: 560px; }
+  .join input[type=email] {
+    flex: 1 1 260px; min-height: 52px; padding: 0 16px; border-radius: 4px;
+    background: var(--panel); color: var(--text); border: 2px solid var(--line);
+    font: 400 1.05rem var(--body);
+  }
+  .join input[type=email]:focus { border-color: var(--flare); outline: none; }
+  .join .btn { border: 0; cursor: pointer; }
+  .join .btn[disabled] { opacity: .6; cursor: wait; }
+  .join-msg { min-height: 1.6em; margin: 14px 0 0; color: var(--soft); }
+  .join-msg.ok { color: var(--flare); }
+  .hp, .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -219,7 +231,7 @@
       <h1>Play. Your clips post themselves.</h1>
       <p class="lede">Clip AutoPoster watches the folder where your clips save, reads the kill feed to write each title, and posts to YouTube Shorts and TikTok while you keep playing.</p>
       <div class="actions">
-        <a class="btn btn-main" href="mailto:truthsniperhq@gmail.com?subject=Clip%20AutoPoster%20early%20access">Get early access</a>
+        <a class="btn btn-main" href="#join">Get early access</a>
         <a class="btn btn-plain" href="#how">See how it works</a>
       </div>
       <p class="fineprint">For Windows. Works with Medal, NVIDIA and OBS clip folders.</p>
@@ -288,7 +300,7 @@
             <li>Vertical conversion</li>
             <li>Unlimited clips</li>
           </ul>
-          <a class="btn" href="mailto:truthsniperhq@gmail.com?subject=Clip%20AutoPoster%20Free">Get early access</a>
+          <a class="btn" href="#join" data-plan="free">Get early access</a>
         </div>
         <div class="plan pro">
           <h3>Pro</h3>
@@ -300,7 +312,7 @@
             <li>New platforms as they launch</li>
             <li>Priority support</li>
           </ul>
-          <a class="btn btn-main" href="mailto:truthsniperhq@gmail.com?subject=Clip%20AutoPoster%20Pro">Get early access</a>
+          <a class="btn btn-main" href="#join" data-plan="pro">Get early access</a>
         </div>
       </div>
       <p class="note">Clip AutoPoster is in early access. Join now and you'll get the download as soon as it opens, at these prices.</p>
@@ -323,6 +335,22 @@
           <tr><th scope="row">How it's priced</th><td>Flat, no clip limits</td><td>Monthly plans, often with clip or minute caps</td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <h2>Get early access</h2>
+      <p class="intro">Clip AutoPoster opens to PUBG players first. Leave your email and you'll hear the day it's ready. One email when it launches; nothing else, and never shared.</p>
+      <form id="join-form" class="join" novalidate>
+        <label for="join-email" class="sr">Email</label>
+        <input id="join-email" name="email" type="email" autocomplete="email" required
+               placeholder="you@example.com" maxlength="254">
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="plan" id="join-plan" value="">
+        <button class="btn btn-main" type="submit">Join the list</button>
+      </form>
+      <p id="join-msg" class="join-msg" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -365,6 +393,35 @@
   window.addEventListener("load", function () {
     document.getElementById("demo").classList.add("run");
   });
+
+  // Early-access list: emails go to Clip AutoPoster's own service, nowhere else.
+  (function () {
+    var form = document.getElementById("join-form");
+    var email = document.getElementById("join-email");
+    var plan = document.getElementById("join-plan");
+    var msg = document.getElementById("join-msg");
+    var button = form.querySelector("button");
+    document.querySelectorAll("[data-plan]").forEach(function (a) {
+      a.addEventListener("click", function () { plan.value = a.getAttribute("data-plan"); });
+    });
+    function say(text, ok) { msg.textContent = text; msg.className = "join-msg" + (ok ? " ok" : ""); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var value = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { say("That email doesn't look right."); email.focus(); return; }
+      button.disabled = true; say("Adding you...");
+      fetch("https://icy-recipe-98ba.truthsniperhq.workers.dev/waitlist", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: value, plan: plan.value, website: form.website.value })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok) { say("You're on the list. You'll hear from us when it's ready.", true); form.reset(); }
+          else { say(res.d.error || "Something went wrong. Try again in a minute."); }
+        })
+        .catch(function () { say("Couldn't reach the list right now. Try again in a minute."); })
+        .then(function () { button.disabled = false; });
+    });
+  })();
 </script>
 </body>
 </html>
