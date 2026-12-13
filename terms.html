@@ -7,17 +7,27 @@
 <title>Terms of Service | Clip AutoPoster</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #12171B; color: #DCE2E5; font: 400 1.0625rem/1.65 "Barlow", "Segoe UI", sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 72px; }
-  a { color: inherit; }
-  a:focus-visible { outline: 3px solid #E8B630; outline-offset: 3px; }
-  .back { font-weight: 600; }
-  h1 { font: 700 clamp(2.4rem, 6vw, 3.4rem)/1 "Barlow Condensed", sans-serif; margin: 28px 0 8px; }
-  h2 { font: 700 1.6rem/1.1 "Barlow Condensed", sans-serif; margin: 36px 0 8px; }
-  .updated { color: #9AA7AF; margin: 0 0 24px; }
-  li { margin-bottom: 6px; }
+  :root { --bg:#06080B; --line:#1C2733; --text:#E6EEF3; --soft:#B7C4CD; --muted:#8091A0; --cyan:#5CE1FF;
+          --head:"Space Grotesk", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace; --body:Inter, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--soft); font: 400 17px/1.7 var(--body);
+         background-image: linear-gradient(rgba(92,225,255,.05) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(92,225,255,.05) 1px, transparent 1px);
+         background-size: 48px 48px; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 24px 80px; }
+  a { color: var(--cyan); }
+  a:hover { color: #A8F0FF; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  .back { display: inline-block; font: 700 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+  .back::before { content: "\2190  "; }
+  h1 { font: 700 clamp(2.4rem, 6vw, 3.6rem)/1 var(--head); letter-spacing: -.02em; color: var(--text); margin: 36px 0 12px; }
+  h2 { font: 700 1.5rem/1.15 var(--head); color: var(--text); margin: 44px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .updated { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin: 0 0 28px; }
+  strong { color: var(--text); }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--cyan); }
 </style>
 </head>
 <body>
